@@ -1,0 +1,439 @@
+/* Bootstrap 5 will be loaded via CDN in layout */
+
+/* Inter Font - Thin weights for minimalist design */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* Custom CSS Variables */
+:root {
+    --sidebar-width: 280px;
+    --sidebar-bg: #f8f9fa;
+    --main-bg: #ffffff;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border-color: #dee2e6;
+    --hover-bg: #e9ecef;
+    --active-bg: #e7f1ff;
+    --active-color: #0d6efd;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --transition-speed: 200ms;
+}
+
+
+/* Base Styles */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--main-bg);
+}
+
+/* Thin Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+/* Navigation Links */
+.nav-link {
+    color: var(--text-secondary);
+    font-weight: 300;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    transition: all var(--transition-speed) ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.nav-link.active {
+    background-color: var(--active-bg);
+    color: var(--active-color);
+    font-weight: 400;
+}
+
+/* Cards */
+.card {
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    transition: box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    background-color: #ffffff;
+}
+
+.card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Ensure nested cards don't inherit problematic styles from login-card */
+.card .card {
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+
+/* Buttons - Thin, Clean Style */
+.btn {
+    font-weight: 400;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all var(--transition-speed) ease;
+    border: 1px solid transparent;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--active-color);
+    border-color: var(--active-color);
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+/* Tables - Clean, Minimalist */
+.table {
+    font-weight: 300;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table thead th {
+    font-weight: 400;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0.75rem;
+}
+
+.table tbody td {
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.875rem;
+}
+
+.table tbody tr {
+    transition: background-color var(--transition-speed) ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--hover-bg);
+}
+
+/* Badges - Minimalist Style */
+.badge {
+    font-weight: 400;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Form Controls - Thin Borders */
+.form-control,
+.form-select {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-weight: 300;
+    transition: all var(--transition-speed) ease;
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--active-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Smooth Transitions for interactive elements */
+.nav-link,
+.btn,
+.card,
+.table tbody tr {
+    transition-property: background-color, border-color, color, transform;
+    transition-duration: var(--transition-speed);
+    transition-timing-function: ease;
+}
+
+/* Confetti Animation (Keep for gamification) */
+@keyframes confetti-burst {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    animation: confetti-burst 0.5s ease-out forwards;
+}
+
+/* Loading Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Breadcrumb Style */
+.breadcrumb {
+    font-size: 0.875rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+.breadcrumb-item a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: var(--text-primary);
+}
+
+/* Filter Chips */
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    background-color: var(--hover-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 300;
+}
+
+.filter-chip .btn-close {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+.filter-chip .btn-close:hover {
+    opacity: 1;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-weight: 400;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+}
+
+.empty-state svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+/* Utilities */
+.text-thin {
+    font-weight: 300;
+}
+
+.text-lighter {
+    font-weight: 400;
+}
+
+.font-inter {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Pagination Styling */
+.pagination {
+    --bs-pagination-font-weight: 300;
+    --bs-pagination-font-size: 0.875rem;
+}
+
+.pagination .page-link {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+    font-weight: 300;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--hover-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--active-color);
+    border-color: var(--active-color);
+}
+
+/* Additional animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-down {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Alpine.js collapse fix */
+[x-cloak] {
+    display: none !important;
+}
+
+/* Scrollbar Styling (Webkit) */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sidebar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Login Page Styles - Scoped to guest layout only */
+body.login-page {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Login card styles - only applies to elements with .login-card class inside .login-page */
+body.login-page .login-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+    animation: fadeIn 0.5s ease-out;
+}
+
+body.login-page .login-card .form-control {
+    font-weight: 300;
+    font-size: 0.9375rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--border-color);
+    background-color: rgba(255, 255, 255, 0.9);
+    transition: all var(--transition-speed) ease;
+}
+
+body.login-page .login-card .form-control:focus {
+    border-color: var(--active-color);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+body.login-page .login-card .form-label {
+    font-weight: 300;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+body.login-page .login-card .btn-primary {
+    font-weight: 400;
+    padding: 0.625rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    transition: all var(--transition-speed) ease;
+}
+
+body.login-page .login-card .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+body.login-page .login-card .invalid-feedback {
+    font-weight: 300;
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+}
+
+body.login-page .login-card .alert {
+    font-weight: 300;
+    font-size: 0.875rem;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Responsive adjustments for login */
+@media (max-width: 575.98px) {
+    body.login-page .login-card {
+        border-radius: 12px;
+        margin: 1rem;
+    }
+    
+    body.login-page .login-card .card-body {
+        padding: 1.5rem !important;
+    }
+}
